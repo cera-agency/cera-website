@@ -1,0 +1,103 @@
+/* CERA animations. Link after your main stylesheet. */
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Always-on interaction feedback ---------- */
+
+/* Nav: underline draws in on hover, stays on the current page */
+header nav a, nav a { position: relative; }
+header nav a::after, nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .25s ease;
+}
+nav a:hover::after,
+nav a:focus-visible::after,
+nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Header gains a soft shadow once the page scrolls */
+header { transition: box-shadow .3s ease; }
+header.is-scrolled { box-shadow: 0 2px 16px rgba(0, 0, 0, .10); }
+
+/* Buttons and calls to action */
+section a[href$=".html"] {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+section a[href$=".html"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+}
+section a[href$=".html"]:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Cards: lift on hover */
+.a-card { transition: transform .25s ease, box-shadow .25s ease; }
+.a-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .12);
+}
+
+/* Form fields */
+input, textarea, select {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* ---------- Entrance animation (only when JS enables it) ---------- */
+
+html.anim body { animation: a-page-in .5s ease both; }
+@keyframes a-page-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Hero headline: words rise into place */
+html.anim .a-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+html.anim .a-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: a-word-up .8s cubic-bezier(.2, .7, .2, 1) forwards;
+  animation-delay: calc(.15s + var(--i) * .09s);
+}
+@keyframes a-word-up { to { transform: translateY(0); } }
+
+/* Hero supporting text and buttons follow the headline */
+html.anim .a-hero-follow {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: a-rise .7s ease forwards;
+  animation-delay: calc(.55s + var(--i) * .12s);
+}
+@keyframes a-rise { to { opacity: 1; transform: none; } }
+
+/* Scroll reveal: cards and section headings */
+html.anim .a-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * .09s);
+}
+html.anim .a-reveal.is-in { opacity: 1; transform: none; }
+
+/* Once revealed, hand transform back to the hover rule quickly */
+html.anim .a-card.is-in { transition-delay: 0s; transition: opacity .6s ease, transform .25s ease, box-shadow .25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
