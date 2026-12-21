@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CERA | Community Empowerment Relief Agency</title>
+<meta name="description" content="CERA is a non-profit, non-partisan humanitarian agency in Juba, South Sudan, providing relief, education, health, agro-business and community development.">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--g9:#0b3d1e;--g7:#14612f;--g5:#2e9b47;--o:#f59e0b;--tint:#f0f7f2;--ink:#14231a;--mut:#4b5d52}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:17px/1.65 Roboto,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+img{max-width:100%}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* Header: logo centered, menu centered underneath */
+header{display:flex;justify-content:center;padding:18px 0 8px;background:#fff}
+.brand img{height:120px;width:auto;display:block}
+nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;padding:10px 12px;background:#fff;border-bottom:3px solid var(--g5);transition:box-shadow .3s}
+nav.up{box-shadow:0 4px 18px rgba(0,0,0,.14)}
+nav a{position:relative;padding:4px 2px;font-weight:600;text-decoration:none;color:var(--ink)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:2px;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
+nav a.on{color:var(--g7)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:84px 0 96px;text-align:center;color:#fff;
+background:radial-gradient(circle at 85% 12%,rgba(245,158,11,.28),transparent 45%),linear-gradient(135deg,var(--g9),var(--g7) 55%,#1f8a3e);background-size:auto,200% 200%}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.07)}
+.hero::before{width:320px;height:320px;left:-100px;top:-90px}
+.hero::after{width:240px;height:240px;right:-70px;bottom:-80px;background:rgba(245,158,11,.14)}
+.hero .w{position:relative;z-index:1}
+h1{font-size:clamp(2.2rem,7vw,3.7rem);line-height:1.1;margin-bottom:20px}
+.hero p{max-width:620px;margin:0 auto 34px;font-size:1.15rem}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{display:inline-block;padding:14px 28px;border:2px solid transparent;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn:active{transform:none;box-shadow:none}
+.b1{background:var(--o);color:#1b1b1b}
+.b2{border-color:#fff;color:#fff}
+.b3{background:var(--g7);color:#fff}
+
+/* Sections */
+section{padding:64px 0}
+.alt{background:var(--tint)}
+h2{display:inline-block;margin-bottom:14px;padding-bottom:.25em;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;color:var(--g9);background:linear-gradient(var(--o),var(--o)) no-repeat left bottom/0 4px}
+h2.in{background-size:70% 4px}
+h3{color:var(--g7);margin-bottom:6px;line-height:1.3}
+.lead{max-width:680px;margin-bottom:30px;color:var(--mut)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card,.step{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 12px rgba(11,61,30,.09);transition:transform .3s,box-shadow .3s}
+.card{border-left:5px solid var(--g5)}
+.card:hover,.step:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(11,61,30,.17)}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.step{border-top:4px solid var(--g5)}
+.step b{display:grid;place-items:center;width:38px;height:38px;margin-bottom:12px;border-radius:50%;background:var(--g7);color:#fff}
+.t{display:grid;gap:10px;padding:0;list-style:none}
+.t li{position:relative;padding-left:30px}
+.t li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:50%;background:var(--g5)}
+.two{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:36px}
+
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.gal figure{overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(11,61,30,.09)}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{padding:10px 14px;font-size:.95rem;color:var(--mut)}
+
+.person{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.person img{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:top;border:4px solid var(--g5);box-shadow:0 4px 14px rgba(11,61,30,.2)}
+.person>div{flex:1 1 220px}
+
+#gallery{padding-top:0}
+@media (prefers-reduced-motion:no-preference){.gal figure{animation:up .8s ease both}}
+
+/* Contact */
+.cx{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.info p{margin-bottom:14px}
+.info a{color:var(--g7);font-weight:600}
+form{display:grid;gap:12px}
+input,textarea,select{padding:12px 14px;background:#fff;border:2px solid #cfe0d4;border-radius:10px;font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--g5);box-shadow:0 0 0 4px rgba(46,155,71,.2)}
+textarea{min-height:120px;resize:vertical}
+
+footer{padding:44px 0;background:var(--g9);color:#fff;font-size:.95rem}
+footer .w{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+footer a{color:#fcd34d}
+
+/* Motion (off for visitors who prefer reduced motion) */
+@media (prefers-reduced-motion:no-preference){
+@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-10deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-16px)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes wup{to{transform:translateY(0)}}
+@keyframes drift{to{background-position:0 0,100% 50%}}
+@keyframes float{to{transform:translate(45px,35px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}70%,100%{box-shadow:0 0 0 18px rgba(245,158,11,0)}}
+.brand img{animation:pop .9s cubic-bezier(.3,1.5,.5,1) .1s both}
+nav a{animation:drop .6s ease both}
+nav a:nth-child(1){animation-delay:.3s}nav a:nth-child(2){animation-delay:.4s}nav a:nth-child(3){animation-delay:.5s}nav a:nth-child(4){animation-delay:.6s}
+.hero{animation:drift 14s ease-in-out infinite alternate}
+.hero::before{animation:float 9s ease-in-out infinite alternate}
+.hero::after{animation:float 11s ease-in-out infinite alternate-reverse}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.wd>span{display:inline-block;transform:translateY(110%);animation:wup .8s cubic-bezier(.2,.7,.2,1) forwards}
+.hero p{animation:up .9s ease .9s both}
+.btns{animation:up .9s ease 1.1s both}
+.b1{animation:pulse 2.6s ease-out 2.4s infinite}
+.js .rv{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js h2.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),background-size .9s ease .4s}
+}
+</style>
+</head>
+<body>
+
+<header><a class="brand" href="#home"><img src="logo.png" alt="CERA logo"></a></header>
+<nav>
+<a href="#home">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+<div class="w">
+<h1>Our Empowerment Is Your Thrive</h1>
+<p>CERA is a non-profit, non-partisan humanitarian agency helping underserved communities move from relief to lasting self-sufficiency.</p>
+<div class="btns"><a class="btn b1" href="#programs">Our Programs</a><a class="btn b2" href="#contact">Partner With Us</a></div>
+</div>
+</section>
+
+<section>
+<div class="w">
+<h2>How We Work</h2>
+<p class="lead">We combine emergency relief with education, health, agriculture and advocacy, so communities are supported through a crisis and equipped to thrive after it.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Relieve</h3>Immediate food, shelter, healthcare and financial support in crises.</div>
+<div class="step"><b>2</b><h3>Empower</h3>Resources, education and vocational training to take control of circumstances.</div>
+<div class="step"><b>3</b><h3>Develop</h3>Sustainable initiatives that strengthen infrastructure, economies and civic life.</div>
+<div class="step"><b>4</b><h3>Sustain</h3>Local capacity and supportive policies so change lasts.</div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="about">
+<div class="w">
+<h2>About CERA</h2>
+<p class="lead">The Community Empowerment Relief Agency (CERA) is a non-profit, non-partisan organization focused on the well-being and self-sufficiency of underserved communities. We address poverty, education, health, agriculture and social justice through resources, training and advocacy, building local capacity for sustainable change.</p>
+<div class="grid">
+<div class="card"><h3>Vision</h3>A world where every individual and community has the resources, knowledge and support to thrive, with resilience, self-sufficiency and social equity for all.</div>
+<div class="card"><h3>Mission</h3>To provide comprehensive support to underserved communities and uplift individuals and families through programs that promote self-sufficiency and resilience, so no one is left behind.</div>
+<div class="card"><h3>Values</h3>Relief &bull; Empowerment &bull; Development &bull; Hope</div>
+</div>
+<div class="two">
+<div>
+<h2>Leadership</h2>
+<div class="card person"><img src="founder.jpg" alt="John Dabuol Nuor, Founder and Executive Director" loading="lazy"><div><h3>John Dabuol Nuor, Founder &amp; Executive Director</h3>John brings over 10 years of experience across South Sudanese government ministries, UN agency field operations and NGO leadership, including senior administration and finance, human resources and resource mobilization. He is fluent in English, Arabic and Kiswahili.</div></div>
+</div>
+<div>
+<h2>Who We Work With</h2>
+<ul class="t"><li>Underserved communities, families and community-based organizations</li><li>National and state government ministries</li><li>UN agencies and implementing partners</li><li>International and national NGOs</li><li>Private foundations and donors</li></ul>
+</div>
+</div>
+<div style="margin-top:36px">
+<h2>Governance &amp; Accountability</h2>
+<p class="lead">A Board of Directors provides strategic oversight. The Executive Director leads six departments: Programs &amp; Community Development; Monitoring, Evaluation &amp; Learning; Resource Mobilization &amp; Partnerships; Finance &amp; Administration; Human Resources; and Communications &amp; Advocacy.</p>
+<ul class="t"><li>Non-partisan, impartial service to people in need</li><li>Transparency and accountability in the use of resources</li><li>Confidentiality and respect for dignity</li><li>Safeguarding and prevention of sexual exploitation and abuse (PSEA)</li><li>Conflict-of-interest disclosure in all partnerships</li></ul>
+</div>
+</div>
+</section>
+
+<section id="programs">
+<div class="w">
+<h2>What We Do</h2>
+<p class="lead">Six programs delivered by one accountable agency.</p>
+<div class="grid">
+<div class="card"><h3>Relief Services</h3>Food, shelter, healthcare and financial support.</div>
+<div class="card"><h3>Education &amp; Vocational Training</h3>Skills for employability and independence.</div>
+<div class="card"><h3>Health &amp; Mental Health</h3>Access to care and psychosocial support.</div>
+<div class="card"><h3>Agro-business</h3>Farming initiatives that improve food security.</div>
+<div class="card"><h3>Community Development</h3>Infrastructure, livelihoods and civic engagement.</div>
+<div class="card"><h3>Advocacy</h3>Awareness and policy action for marginalized groups.</div>
+</div>
+</div>
+</section>
+
+<section id="gallery" hidden>
+<div class="w">
+<h2>Our Work in Pictures</h2>
+<p class="lead">A look at our activities in the community.</p>
+<div class="gal" id="gal"></div>
+</div>
+</section>
+
+<section class="alt" id="contact">
+<div class="w">
+<h2>Partner With Us</h2>
+<p class="lead">Your support helps CERA move communities from relief to lasting self-sufficiency. Donors, foundations, government, UN agencies, NGOs and individuals: tell us how you would like to help and we will reply with program information and next steps.</p>
+<div class="cx">
+<div class="info">
+<p><b>Office</b><br>Tongpiny Residential Area, Juba, South Sudan</p>
+<p><b>Phone</b><br><a href="tel:+211927882880">+211 927 882 880</a></p>
+<p><b>WhatsApp</b><br><a href="https://wa.me/211918404382">+211 918 404 382</a></p>
+<p><b>Email</b><br><a href="mailto:info.ceraagency@gmail.com">info.ceraagency@gmail.com</a></p>
+</div>
+<form id="f">
+<input name="n" placeholder="Your name" required>
+<input name="o" placeholder="Organization (optional)">
+<input name="e" type="email" placeholder="Your email" required>
+<select name="t" required>
+<option value="" disabled selected>How would you like to support CERA?</option>
+<option>Funding or grant</option>
+<option>Program partnership</option>
+<option>In-kind support (food, supplies, equipment)</option>
+<option>Technical expertise or training</option>
+<option>Something else</option>
+</select>
+<select name="p">
+<option value="Any program">Program of interest: any</option>
+<option>Relief Services</option>
+<option>Education &amp; Vocational Training</option>
+<option>Health &amp; Mental Health</option>
+<option>Agro-business</option>
+<option>Community Development</option>
+<option>Advocacy</option>
+</select>
+<textarea name="m" placeholder="Tell us about your funding or partnership interest, your timeline and any requirements" required></textarea>
+<button class="btn b3" type="submit">Send partnership request</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="w">
+<div><b>CERA</b><br>Community Empowerment Relief Agency<br><em>Our Empowerment Is Your Thrive</em></div>
+<div>Tongpiny Residential Area, Juba, South Sudan<br>Phone: <a href="tel:+211927882880">+211 927 882 880</a><br>WhatsApp: <a href="https://wa.me/211918404382">+211 918 404 382</a><br><a href="mailto:info.ceraagency@gmail.com">info.ceraagency@gmail.com</a></div>
+<div>&copy; 2026 CERA. All rights reserved.<br>Non-profit &bull; Non-partisan</div>
+</div>
+</footer>
+
+<script>
+(function(){
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+var nav=document.querySelector("nav");
+addEventListener("scroll",function(){nav.classList.toggle("up",scrollY>120)},{passive:true});
+
+// Menu highlights the section on screen
+var links={};
+document.querySelectorAll("nav a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+if("IntersectionObserver" in window){
+var so=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove("on")});
+var l=links[e.target.id];if(l)l.classList.add("on")}})},{rootMargin:"-45% 0px -50% 0px"});
+Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)so.observe(el)});
+}
+
+if(!rm&&"IntersectionObserver" in window){
+// Headline: words rise in one by one
+var h=document.querySelector("h1");
+h.setAttribute("aria-label",h.textContent);
+h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w,i){
+return '<span class="wd" aria-hidden="true"><span style="animation-delay:'+(.2+i*.12)+'s">'+w+"</span></span>"}).join(" ");
+
+// Scroll reveal, staggered within each group
+document.body.classList.add("js");
+var items=document.querySelectorAll(".card,.step,h2,.lead,.t li,.gal figure");
+var delays=Array.prototype.map.call(items,function(el){
+var sib=Array.prototype.filter.call(el.parentElement.children,function(c){return c.className===el.className&&c.tagName===el.tagName});
+return sib.indexOf(el)*0.12});
+items.forEach(function(el,i){el.style.transitionDelay=delays[i]+"s";el.classList.add("rv")});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){var el=e.target;el.classList.add("in");io.unobserve(el);
+if(el.tagName!=="H2")setTimeout(function(){el.classList.remove("rv","in");el.style.transitionDelay=""},1500)}})},
+{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+items.forEach(function(el){io.observe(el)});
+}
+
+// Gallery: shows every photo found in the "activities" folder of the repository
+(function(){
+var sec=document.getElementById("gallery"),box=document.getElementById("gal");
+function show(list){
+var imgs=(list||[]).filter(function(f){return f.type==="file"&&/\.(jpe?g|png|webp|gif)$/i.test(f.name)});
+if(!imgs.length)return;
+imgs.sort(function(a,b){return a.name.localeCompare(b.name,undefined,{numeric:true})});
+imgs.forEach(function(f,i){
+var cap=f.name.replace(/\.[^.]+$/,"").replace(/^\d+[-_ ]+/,"").replace(/[-_]+/g," ");
+cap=cap.charAt(0).toUpperCase()+cap.slice(1);
+var fig=document.createElement("figure"),im=document.createElement("img"),fc=document.createElement("figcaption");
+im.src="activities/"+encodeURIComponent(f.name);im.alt=cap;im.loading="lazy";fc.textContent=cap;
+fig.style.animationDelay=(i*.08)+"s";fig.appendChild(im);fig.appendChild(fc);box.appendChild(fig)});
+sec.hidden=false;
+var a=document.createElement("a");a.href="#gallery";a.textContent="Gallery";
+nav.insertBefore(a,links.contact||null);links.gallery=a;
+if(typeof so!=="undefined"&&so)so.observe(sec);
+}
+try{var c=JSON.parse(localStorage.getItem("cera-gal")||"null");if(c&&Date.now()-c.t<12e4){show(c.d);return}}catch(e){}
+fetch("https://api.github.com/repos/cera-agency/cera-website/contents/activities")
+.then(function(r){return r.ok?r.json():[]})
+.then(function(d){try{localStorage.setItem("cera-gal",JSON.stringify({t:Date.now(),d:d}))}catch(e){}show(d)})
+.catch(function(){});
+})();
+
+// Partnership form opens the visitor's email app, addressed to CERA
+document.getElementById("f").addEventListener("submit",function(ev){
+ev.preventDefault();var d=new FormData(this);
+var body="Support type: "+d.get("t")+"\nProgram of interest: "+d.get("p")+"\n"+(d.get("o")?"Organization: "+d.get("o")+"\n":"")+"\n"+d.get("m")+"\n\nFrom: "+d.get("n")+" ("+d.get("e")+")";
+location.href="mailto:info.ceraagency@gmail.com?subject="+encodeURIComponent("Partnership request: "+d.get("t")+" ("+d.get("n")+")")+"&body="+encodeURIComponent(body);
+});
+})();
+</script>
+</body>
+</html>
