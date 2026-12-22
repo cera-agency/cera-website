@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer preview</title></head><body style="margin:0;font:17px/1.5 system-ui,sans-serif"><main style="padding:40px 6vw"><h2>Footer preview for About, Programs and Contact</h2><p>Page content stays as it is on the live site. Only the footer below changes.</p><h3>Sample heading 1</h3><p style="margin-bottom:120px">Scroll up and down to see the text move.</p><h3>Sample heading 2</h3><p style="margin-bottom:120px">Scroll up and down to see the text move.</p><h3>Sample heading 3</h3><p style="margin-bottom:120px">Scroll up and down to see the text move.</p><h3>Sample heading 4</h3><p style="margin-bottom:120px">Scroll up and down to see the text move.</p><h3>Sample heading 5</h3><p style="margin-bottom:120px">Scroll up and down to see the text move.</p><h3>Sample heading 6</h3><p style="margin-bottom:120px">Scroll up and down to see the text move.</p></main><footer></footer>
+<!-- CERA new footer: paste just above <script>
+(function(){
+if(!("IntersectionObserver" in window)||!Element.prototype.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var styles=[["translateY(45px)"],["translateX(-60px)"],["translateX(60px)"],["scale(.8)"],["rotate(-4deg) translateY(30px)"]];
+var io=new IntersectionObserver(function(list){list.forEach(function(e){
+  if(e.isIntersecting)e.target.animate([{opacity:0,transform:styles[e.target.dataset.fx][0]},{opacity:1,transform:"none"}],{duration:800,easing:"ease-out"});
+});},{threshold:.15});
+document.documentElement.style.overflowX="hidden";
+document.querySelectorAll("h1,h2,h3,p,li,form").forEach(function(el,i){
+  if(el.closest("nav,.nile,.hero,.donors"))return;
+  el.dataset.fx=i%styles.length;io.observe(el);
+});
+})();
+</script>
+</body> in about.html, programs.html and contact.html -->
+<script>
+(function(){
+var f=document.querySelector("footer");
+if(!f)return;
+f.style.cssText="padding:0;margin:0;text-align:center";
+f.innerHTML='<div style="padding:18px 6vw;line-height:1.5;color:#fff;background:#14532d">Tongpiny Residential Area, Juba, South Sudan<br>Phone: <a style="color:#ffd54a" href="tel:+211927882880">+211 927 882 880</a><br>WhatsApp: <a style="color:#ffd54a" href="https://wa.me/211918404382">+211 918 404 382</a><br><a style="color:#ffd54a" href="mailto:info.ceraagency@gmail.com">info.ceraagency@gmail.com</a></div><div style="background:#0a5689;color:#fff;padding:18px 6vw">© 2026 CERA. All rights reserved.<br>Non-profit · Non-partisan</div>';
+})();
+</script>
+<script>
+(function(){
+if(!("IntersectionObserver" in window)||!Element.prototype.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var styles=[["translateY(45px)"],["translateX(-60px)"],["translateX(60px)"],["scale(.8)"],["rotate(-4deg) translateY(30px)"]];
+var io=new IntersectionObserver(function(list){list.forEach(function(e){
+  if(e.isIntersecting)e.target.animate([{opacity:0,transform:styles[e.target.dataset.fx][0]},{opacity:1,transform:"none"}],{duration:800,easing:"ease-out"});
+});},{threshold:.15});
+document.documentElement.style.overflowX="hidden";
+document.querySelectorAll("h1,h2,h3,p,li,form").forEach(function(el,i){
+  if(el.closest("nav,.nile,.hero,.donors"))return;
+  el.dataset.fx=i%styles.length;io.observe(el);
+});
+})();
+</script>
+</body></html>

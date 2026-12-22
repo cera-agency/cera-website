@@ -27,7 +27,21 @@ footer{padding:18px 6vw!important;line-height:1.35}footer h2{font-size:1.2rem;ma
 <div class="donors"><h2>Our Focus Areas</h2><div class="track"><div><b>🌾 Food Security</b><b>📚 Education</b><b>🚑 Emergency Relief</b><b>🩺 Health</b><b>🛠️ Livelihoods</b><b>⚖️ Social Justice</b><b>🌾 Food Security</b><b>📚 Education</b><b>🚑 Emergency Relief</b><b>🩺 Health</b><b>🛠️ Livelihoods</b><b>⚖️ Social Justice</b></div><div aria-hidden="true"><b>🌾 Food Security</b><b>📚 Education</b><b>🚑 Emergency Relief</b><b>🩺 Health</b><b>🛠️ Livelihoods</b><b>⚖️ Social Justice</b><b>🌾 Food Security</b><b>📚 Education</b><b>🚑 Emergency Relief</b><b>🩺 Health</b><b>🛠️ Livelihoods</b><b>⚖️ Social Justice</b></div></div></div>
 <footer><p>Tongpiny Residential Area, Juba, South Sudan<br>Phone: <a href="tel:+211927882880">+211 927 882 880</a><br>WhatsApp: <a href="https://wa.me/211918404382">+211 918 404 382</a><br><a href="mailto:info.ceraagency@gmail.com">info.ceraagency@gmail.com</a></p></footer>
 <div style="background:#0a5689;color:#fff;text-align:center;padding:20px 6vw">© 2026 CERA. All rights reserved.<br>Non-profit · Non-partisan</div>
-<!-- CERA blue opening: paste just above </body> in index.html only -->
+<!-- CERA blue opening: paste just above <script>
+(function(){
+if(!("IntersectionObserver" in window)||!Element.prototype.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var styles=[["translateY(45px)"],["translateX(-60px)"],["translateX(60px)"],["scale(.8)"],["rotate(-4deg) translateY(30px)"]];
+var io=new IntersectionObserver(function(list){list.forEach(function(e){
+  if(e.isIntersecting)e.target.animate([{opacity:0,transform:styles[e.target.dataset.fx][0]},{opacity:1,transform:"none"}],{duration:800,easing:"ease-out"});
+});},{threshold:.15});
+document.documentElement.style.overflowX="hidden";
+document.querySelectorAll("h1,h2,h3,p,li,form").forEach(function(el,i){
+  if(el.closest("nav,.nile,.hero,.donors"))return;
+  el.dataset.fx=i%styles.length;io.observe(el);
+});
+})();
+</script>
+</body> in index.html only -->
 <style>
 .nile{position:relative!important;overflow:hidden;isolation:isolate;min-height:92vh;padding-top:48px!important;padding-bottom:22vh!important;text-align:center;background:linear-gradient(-45deg,#04294a,#0a5689,#1286b8,#063a63)!important;background-size:300% 300%!important;animation:tide 12s ease-in-out infinite}
 .nile::before,.nile::after{display:none!important}
@@ -75,6 +89,20 @@ if(logo){
   d.className="logobox";img.src=logo.src;img.alt="CERA logo";
   d.appendChild(img);h.parentNode.insertBefore(d,h);
 }
+})();
+</script>
+<script>
+(function(){
+if(!("IntersectionObserver" in window)||!Element.prototype.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var styles=[["translateY(45px)"],["translateX(-60px)"],["translateX(60px)"],["scale(.8)"],["rotate(-4deg) translateY(30px)"]];
+var io=new IntersectionObserver(function(list){list.forEach(function(e){
+  if(e.isIntersecting)e.target.animate([{opacity:0,transform:styles[e.target.dataset.fx][0]},{opacity:1,transform:"none"}],{duration:800,easing:"ease-out"});
+});},{threshold:.15});
+document.documentElement.style.overflowX="hidden";
+document.querySelectorAll("h1,h2,h3,p,li,form").forEach(function(el,i){
+  if(el.closest("nav,.nile,.hero,.donors"))return;
+  el.dataset.fx=i%styles.length;io.observe(el);
+});
 })();
 </script>
 </body></html>
